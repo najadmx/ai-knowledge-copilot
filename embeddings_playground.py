@@ -1,21 +1,13 @@
 from sentence_transformers import SentenceTransformer
-from sklearn.metrics.pairwise import cosine_similarity
-
-# load local embedding model
+import numpy as np
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
-texts = [
-    "Eigenvalues are important in linear algebra",
-    "Matrices are used to solve linear equations",
-    "Neural networks learn patterns from data"
-]
+s1 = "Hello world"
+s2 = "Hello"
+s3 = "Goodbye"
 
-# generate embeddings
-embeddings = model.encode(texts)
+embeddings = model.encode([s1,s2,s3],show_progress_bar=False,normalize_embeddings=True)
+# print(embeddings.shape)
 
-# cosine similarity
-similarity_matrix = cosine_similarity(embeddings)
-
-print("Cosine Similarity Matrix:\n")
-for row in similarity_matrix:
-    print([round(val, 3) for val in row])
+cos_sim = np.dot(embeddings,embeddings.T)
+print(cos_sim)
