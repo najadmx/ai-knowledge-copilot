@@ -22,7 +22,7 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 
 embeddings = model.encode(chunks,show_progress_bar=False,normalize_embeddings=True)
 np.save("data/processed/exp_2_3.npy",embeddings)
-
+np.save("data/processed/exp_2_3_chunks.npy",np.array(chunks,dtype=object))
 query = input("Enter user query: ")
 query_embeddings = model.encode(query,show_progress_bar=False,normalize_embeddings=True)
 
